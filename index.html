@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анпилогов Максим — Портфолио</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== ПЕРЕМЕННЫЕ ===== */
+        :root {
+            --bg-dark: #0d0c1d;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b8;
+            --accent-blue: #38bdf8;
+            --accent-purple: #a855f7;
+            --accent-teal: #14b8a6;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.11);
+            --side-padding: clamp(20px, 8vw, 160px);
+        }
+
+        /* ===== БАЗА ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(ellipse 60% 50% at 10% 15%, rgba(30, 48, 92, 0.85) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 55% at 95% 85%, rgba(20, 184, 166, 0.20) 0%, transparent 65%),
+                radial-gradient(ellipse 45% 40% at 85% 10%, rgba(168, 85, 247, 0.14) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 60% at 50% 50%, rgba(13, 12, 29, 0.55) 0%, rgba(10, 9, 24, 1) 85%);
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+            animation: bgFloat 22s ease-in-out infinite;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%);
+            z-index: 0;
+        }
+
+        header, .hero, .section, .contact-section, .qr-section { position: relative; z-index: 1; }
+
+        section[id], #top { scroll-margin-top: 110px; }
+
+        /* ===== ХЕДЕР ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px var(--side-padding);
+            border-bottom: 1px solid var(--card-border);
+            background: rgba(13, 12, 29, 0.75);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-decoration: none;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+            white-space: nowrap;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: clamp(32px, 5vw, 80px);
+            width: 100%;
+            padding: 56px var(--side-padding);
+        }
+
+        .foto-geroya {
+            width: 400px;
+            height: 474px;
+            flex-shrink: 0;
+            border-radius: 26px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+            align-self: flex-start;
+        }
+
+        .foto-geroya img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        .soderzhimoe-geroya {
+            flex: 1;
+            max-width: 640px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+            min-height: 474px;
+        }
+
+        .zagolovok-geroya h1 {
+            font-size: clamp(32px, 3.8vw, 48px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.8px;
+            margin-bottom: 12px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .zagolovok-geroya p {
+            color: var(--text-muted);
+            font-size: clamp(15px, 1.4vw, 18px);
+            line-height: 1.6;
+            max-width: 560px;
+        }
+
+        .tegi-navykov { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .tag {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 9px 18px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .tag:hover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
+
+        /* ===== КОНТАКТЫ В ГЕРОЕ ===== */
+        .blok-kontaktov { display: flex; flex-direction: column; gap: 14px; }
+
+        .podpis-kontaktov {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .setka-kontaktov {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .karta-kontakta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 14px 16px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.25s ease;
+            min-width: 0;
+        }
+
+        .karta-kontakta:hover {
+            border-color: var(--accent-purple);
+            background: rgba(168, 85, 247, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .ikonka-kontakta {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--accent-blue);
+        }
+
+        .tekst-kontakta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+            user-select: text;
+        }
+
+        .podpis-kontakta { font-size: 11px; color: var(--text-muted); user-select: text; }
+
+        .znachenie-kontakta {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            user-select: text;
+            cursor: text;
+        }
+
+        .knopka-rezume {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 15px 22px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0d0c1d;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 4px;
+        }
+
+        .knopka-rezume:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35); }
+        .knopka-rezume svg { flex-shrink: 0; }
+
+        /* ===== ОБЩИЕ СЕКЦИИ ===== */
+        .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 56px; }
+
+        .shapka-sekcii { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+
+        .nazvanie-sekcii {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .liniya-sekcii { flex: 1; height: 1px; background: linear-gradient(90deg, var(--card-border), transparent); }
+
+        .blok-sekcii { margin-bottom: 46px; }
+        .blok-sekcii:last-child { margin-bottom: 0; }
+
+        .zagolovok-gruppy {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 18px;
+        }
+
+        .zagolovok-gruppy::before {
+            content: '';
+            width: 22px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        /* ===== ОБО МНЕ ===== */
+        .tekst-obo-mne { display: flex; flex-direction: column; gap: 16px; max-width: 100%; }
+
+        .tekst-obo-mne p {
+            color: #c9c9dc;
+            font-size: clamp(14px, 1.15vw, 16px);
+            line-height: 1.75;
+            text-align: left;
+        }
+
+        /* ===== ОБРАЗОВАНИЕ ===== */
+        .panel-obrazovaniya {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+            overflow: hidden;
+        }
+
+        .panel-obrazovaniya::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+            z-index: 2;
+        }
+
+        .kolonka-obrazovaniya {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 22px 26px 22px 32px;
+            transition: background 0.3s ease;
+        }
+
+        .kolonka-obrazovaniya + .kolonka-obrazovaniya::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 18px; bottom: 18px;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, var(--card-border) 15%, var(--card-border) 85%, transparent);
+        }
+
+        .kolonka-obrazovaniya:hover { background: rgba(56, 189, 248, 0.045); }
+
+        .podpis-obrazovaniya {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            color: var(--text-muted);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .znachenie-obrazovaniya {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-main);
+            min-height: calc(1.35em * 2);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .opisanie-obrazovaniya {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+            min-height: calc(1.5em * 2);
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        /* ===== ХАРДСКИЛС: ДОКУМЕНТЫ ===== */
+        .ryad-foto-dokumentov { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+
+        .karta-foto-dokumenta {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            width: 280px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.03);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .karta-foto-dokumenta:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+        }
+
+        .ramka-foto-dokumenta {
+            width: 100%;
+            aspect-ratio: 210 / 297;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .ramka-foto-dokumenta img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .karta-foto-dokumenta:hover .ramka-foto-dokumenta img { transform: scale(1.04); }
+
+        .podpis-foto-dokumenta { text-align: center; display: flex; flex-direction: column; gap: 2px; }
+        .nazvanie-foto-dokumenta { font-size: 14px; font-weight: 700; line-height: 1.3; }
+        .ssylka-foto-dokumenta { font-size: 12px; color: var(--text-muted); }
+
+        /* ===== ХАРДСКИЛС: ПРОЕКТЫ ===== */
+        .setka-proektov { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+        .karta-proekta {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+            padding: 26px 26px 24px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+            text-decoration: none;
+            color: var(--text-main);
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .karta-proekta::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+            opacity: 0.8;
+        }
+
+        .karta-proekta:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-purple);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+        }
+
+        .nomer-proekta {
+            position: absolute;
+            top: 18px; right: 22px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .telo-proekta { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+        .nazvanie-proekta { font-size: 19px; font-weight: 700; line-height: 1.3; }
+        .opisanie-proekta { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; max-width: 90%; }
+
+        .ssylka-proekta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .ssylka-proekta span { transition: transform 0.25s ease; display: inline-block; }
+        .karta-proekta:hover .ssylka-proekta span { transform: translateX(4px); }
+
+        /* ===== СЛАЙДЕР ДОП. ОБРАЗОВАНИЯ ===== */
+        .slayder-dop { display: flex; flex-direction: column; align-items: center; }
+
+        .lenta-slaydera {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 4px 0 6px;
+            width: min(100%, 460px);
+            scrollbar-width: none;
+        }
+
+        .lenta-slaydera::-webkit-scrollbar { display: none; }
+
+        .slayd-dop {
+            position: relative;
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 26px 26px 22px;
+            border-radius: 18px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
+            text-decoration: none;
+            color: var(--text-main);
+            overflow: hidden;
+            transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+        }
+
+        .slayd-dop::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), transparent);
+        }
+
+        .slayd-dop:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.06);
+            transform: translateY(-3px);
+        }
+
+        .shapka-slayda { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+        .badzh-slayda {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            padding: 4px 10px;
+            border-radius: 100px;
+            background: rgba(56, 189, 248, 0.10);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .nomer-slayda { font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.25); }
+        .nazvanie-slayda { font-size: 18px; font-weight: 700; line-height: 1.3; }
+        .opisanie-slayda { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+        .knopka-slayda {
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .knopka-slayda span { transition: transform 0.25s ease; display: inline-block; }
+        .slayd-dop:hover .knopka-slayda span { transform: translateX(4px); }
+
+        .upravlenie-slaydera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: min(100%, 460px);
+            margin-top: 14px;
+        }
+
+        .knopka-slaydera {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .knopka-slaydera:hover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
+
+        .tochki-slaydera { display: flex; gap: 8px; align-items: center; }
+
+        .tochka-slaydera {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .tochka-slaydera.active {
+            width: 22px;
+            border-radius: 100px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        /* ===== ПРАКТИКА ===== */
+        .setka-praktiki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+        .karta-praktiki {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 26px 24px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.03);
+            text-decoration: none;
+            color: var(--text-main);
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .karta-praktiki::after {
+            content: '';
+            position: absolute;
+            right: -30px; bottom: -30px;
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.35;
+            transition: opacity 0.3s ease;
+        }
+
+        .karta-praktiki:nth-child(1)::after { background: var(--accent-blue); }
+        .karta-praktiki:nth-child(2)::after { background: var(--accent-teal); }
+        .karta-praktiki:nth-child(3)::after { background: var(--accent-purple); }
+
+        .karta-praktiki:hover { transform: translateY(-6px); }
+        .karta-praktiki:hover::after { opacity: 0.6; }
+        .karta-praktiki:nth-child(1):hover { border-color: var(--accent-blue); }
+        .karta-praktiki:nth-child(2):hover { border-color: var(--accent-teal); }
+        .karta-praktiki:nth-child(3):hover { border-color: var(--accent-purple); }
+
+        .kod-praktiki { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+
+        .karta-praktiki:nth-child(1) .kod-praktiki {
+            background: linear-gradient(135deg, var(--accent-blue), #7dd3fc);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .karta-praktiki:nth-child(2) .kod-praktiki {
+            background: linear-gradient(135deg, var(--accent-teal), #5eead4);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .karta-praktiki:nth-child(3) .kod-praktiki {
+            background: linear-gradient(135deg, var(--accent-purple), #d8b4fe);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .nazvanie-praktiki {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .opisanie-praktiki { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+
+        .ssylka-praktiki {
+            margin-top: auto;
+            padding-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* ===== СОФТСКИЛС ===== */
+        .setka-soft { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+
+        .karta-soft {
+            grid-column: span 2;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+            padding: 22px 20px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+            text-decoration: none;
+            color: var(--text-main);
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .karta-soft:nth-child(4) { grid-column: 2 / span 2; }
+        .karta-soft:nth-child(5) { grid-column: 4 / span 2; }
+
+        .karta-soft::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .karta-soft:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+        }
+
+        .karta-soft:hover::before { opacity: 1; }
+
+                    /* ЛОГОТИП: без рамки, единый размер, вписывание без искажений */
+            .ramka-logotipa {
+                width: 96px;
+                height: 96px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                overflow: hidden;
+                background: transparent;
+                border: none;
+                padding: 0;
+            }
+
+            .ramka-logotipa img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+            }
+
+        .nazvanie-soft { font-size: 15px; font-weight: 700; line-height: 1.35; min-height: calc(1.35em * 3); }
+        .rezultat-soft { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+
+        .ssylka-soft {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .ssylka-soft span { transition: transform 0.25s ease; display: inline-block; }
+        .karta-soft:hover .ssylka-soft span { transform: translateX(4px); }
+
+        /* ===== ОБРАТНАЯ СВЯЗЬ ===== */
+        .centr-formy { display: flex; justify-content: center; }
+
+        .contact-form {
+            position: relative;
+            width: min(100%, 680px);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 26px 28px;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .ryad-formy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .polya-formy { display: flex; flex-direction: column; gap: 6px; }
+
+        .polya-formy label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .polya-formy input,
+        .polya-formy textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .polya-formy textarea { resize: vertical; min-height: 110px; }
+
+        .polya-formy input:focus,
+        .polya-formy textarea:focus {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        .polya-formy input::placeholder,
+        .polya-formy textarea::placeholder { color: rgba(160, 160, 184, 0.6); }
+
+        .knopka-otpravki {
+            align-self: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 28px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0d0c1d;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 6px;
+        }
+
+        .knopka-otpravki:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35);
+        }
+
+        /* ===== QR ===== */
+        .centr-qr { display: flex; justify-content: center; }
+
+        .ramka-qr {
+            position: relative;
+            width: min(100%, 260px);
+            aspect-ratio: 1 / 1;
+            padding: 14px;
+            border-radius: 22px;
+            border: 1px solid var(--card-border);
+            background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .ramka-qr::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
+        }
+
+        .ramka-qr img {
+            width: 100%; height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 6px;
+        }
+
+        /* ===== АНИМАЦИИ ===== */
+        @keyframes bgFloat {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 100% 0%, 50% 50%; }
+            50% { background-position: 4% 2%, 96% 98%, 98% 2%, 50% 50%; }
+        }
+
+        [class*="reveal-"] {
+            opacity: 0;
+            filter: blur(6px);
+            transition:
+                opacity 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform, filter;
+        }
+
+        .reveal-up    { transform: translateY(60px); }
+        .reveal-left  { transform: translateX(-72px); }
+        .reveal-right { transform: translateX(72px); }
+        .reveal-zoom  { transform: scale(0.9); }
+        .reveal-tilt  { transform: perspective(900px) rotateX(10deg) translateY(40px); }
+
+        [class*="reveal-"].is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: none;
+        }
+
+        .reveal-delay-1 { transition-delay: 0.18s; }
+        .reveal-delay-2 { transition-delay: 0.36s; }
+        .reveal-delay-3 { transition-delay: 0.54s; }
+        .reveal-delay-4 { transition-delay: 0.72s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            [class*="reveal-"] { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+            body { animation: none; }
+            * { animation: none !important; transition: none !important; }
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 1100px) {
+            .foto-geroya { width: 340px; height: 403px; }
+            .soderzhimoe-geroya { min-height: 403px; }
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 18px var(--side-padding); }
+            .logo { font-size: 20px; }
+            nav { gap: 18px; }
+            nav a { font-size: 14px; }
+
+            .hero { flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 36px var(--side-padding); }
+            .foto-geroya { width: min(60vw, 280px); height: auto; aspect-ratio: 400 / 474; align-self: center; }
+            .soderzhimoe-geroya { min-height: auto; max-width: 100%; justify-content: flex-start; gap: 20px; }
+            .tegi-navykov { justify-content: center; }
+            .setka-kontaktov { grid-template-columns: 1fr; text-align: left; }
+            .zagolovok-geroya p { margin: 0 auto; }
+
+            .panel-obrazovaniya { grid-template-columns: 1fr; }
+            .kolonka-obrazovaniya + .kolonka-obrazovaniya::before {
+                left: 24px; right: 24px; top: 0; bottom: auto;
+                width: auto; height: 1px;
+                background: linear-gradient(90deg, transparent, var(--card-border) 15%, var(--card-border) 85%, transparent);
+            }
+            .kolonka-obrazovaniya { padding: 18px 22px 18px 26px; }
+            .znachenie-obrazovaniya, .opisanie-obrazovaniya { min-height: auto; -webkit-line-clamp: unset; display: block; }
+
+            .setka-proektov, .setka-praktiki { grid-template-columns: 1fr; }
+            .ryad-foto-dokumentov { gap: 18px; }
+
+            .setka-soft { grid-template-columns: repeat(2, 1fr); }
+            .karta-soft, .karta-soft:nth-child(4), .karta-soft:nth-child(5) { grid-column: auto; }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 12px; padding: 16px var(--side-padding); }
+            .logo { font-size: 18px; }
+            nav { gap: 14px; justify-content: center; flex-wrap: wrap; width: 100%; }
+            nav a { font-size: 13px; }
+
+            .hero { padding: 28px var(--side-padding); gap: 24px; }
+            .foto-geroya { width: min(65vw, 260px); align-self: center; }
+            .zagolovok-geroya h1 { font-size: clamp(28px, 6vw, 36px); }
+            .zagolovok-geroya p { font-size: 15px; }
+
+            .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 44px; }
+            .setka-soft { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            nav { gap: 12px; }
+            nav a { font-size: 12.5px; }
+
+            .hero { padding: 24px var(--side-padding); gap: 20px; }
+            .foto-geroya { width: min(75vw, 240px); align-self: center; }
+            .zagolovok-geroya h1 { font-size: clamp(26px, 7vw, 32px); }
+            .zagolovok-geroya p { font-size: 14px; }
+
+            .karta-kontakta { padding: 12px 14px; }
+            .ikonka-kontakta { width: 34px; height: 34px; }
+            .knopka-rezume { padding: 14px 18px; font-size: 14px; }
+
+            .znachenie-obrazovaniya { font-size: 15px; }
+            .karta-proekta { padding: 20px; gap: 20px; }
+            .karta-praktiki { padding: 20px; }
+            .slayd-dop { padding: 20px; }
+            .karta-foto-dokumenta { width: min(100%, 260px); }
+
+            .contact-form { padding: 18px; }
+            .ryad-formy { grid-template-columns: 1fr; }
+            .knopka-otpravki { width: 100%; }
+        }
+
+        @media (max-width: 380px) {
+            nav { gap: 10px; }
+            nav a { font-size: 11.5px; }
+            .setka-kontaktov { gap: 10px; }
+        }
+
+        /* сообщение формы */
+        .soobshchenie-formy {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .soobshchenie-formy.uspeh {
+            display: block;
+            color: #5eead4;
+            background: rgba(20, 184, 166, 0.12);
+            border: 1px solid rgba(20, 184, 166, 0.35);
+        }
+
+        .soobshchenie-formy.oshibka {
+            display: block;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .knopka-otpravki:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body id="top">
+
+<header>
+    <a href="#top" class="logo">Анпилогов Максим</a>
+    <nav>
+        <a href="#about" class="active">Доп. информация</a>
+        <a href="#hard">Хардскилс</a>
+        <a href="#soft">Софтскилс</a>
+        <a href="#contact">Обратная связь</a>
+        <a href="#qr">qr</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="foto-geroya">
+        <img src="photo.jpg" alt="Анпилогов Максим">
+    </div>
+
+    <div class="soderzhimoe-geroya">
+        <div class="zagolovok-geroya">
+            <h1>Анпилогов <span class="gradient-text">Максим</span></h1>
+            <p>Веб-разработчик. Пишу на Java, развиваюсь в веб-технологиях, работаю над собственными проектами.</p>
+        </div>
+
+        <div class="tegi-navykov">
+            <span class="tag">Java</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">Git</span>
+        </div>
+
+        <div class="blok-kontaktov">
+            <div class="podpis-kontaktov">Контакты</div>
+            <div class="setka-kontaktov">
+                <a href="https://max.ru/your_nickname" target="_blank" class="karta-kontakta">
+                    <div class="ikonka-kontakta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+                    <div class="tekst-kontakta">
+                        <span class="podpis-kontakta">MAX</span>
+                        <span class="znachenie-kontakta">https://goo.su/BH3iLIh</span>
+                    </div>
+                </a>
+
+                <a href="https://vk.ru/id854631134" target="_blank" class="karta-kontakta">
+                    <div class="ikonka-kontakta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974H.302c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.861 2.389z"/></svg>
+                    </div>
+                    <div class="tekst-kontakta">
+                        <span class="podpis-kontakta">VK</span>
+                        <span class="znachenie-kontakta">https://vk.ru/id854631134</span>
+                    </div>
+                </a>
+
+                <a href="tel:+79991234567" class="karta-kontakta">
+                    <div class="ikonka-kontakta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <div class="tekst-kontakta">
+                        <span class="podpis-kontakta">Телефон</span>
+                        <span class="znachenie-kontakta">+7 (917) 387-35-31</span>
+                    </div>
+                </a>
+
+                <a href="mailto:max@example.com" class="karta-kontakta">
+                    <div class="ikonka-kontakta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </div>
+                    <div class="tekst-kontakta">
+                        <span class="podpis-kontakta">Почта</span>
+                        <span class="znachenie-kontakta">maksim0211a@gmail.com</span>
+                    </div>
+                </a>
+            </div>
+
+            <a href="https://drive.google.com/drive/folders/1y_2cgkNPXnD1idKHR9tGw5mqJbCzaERg?usp=sharing" target="_blank"  class="knopka-rezume">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Скачать резюме
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">Обо мне</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+    <div class="tekst-obo-mne">
+        <p class="reveal-left">Я — целеустремлённый и общительный человек, который стремится развиваться в сфере технологий. В настоящее время активно изучаю Java и работаю над созданием собственных проектов, что позволяет углублять знания и навыки программирования.</p>
+        <p class="reveal-left reveal-delay-1">В дополнение к программированию у меня есть опыт в съёмке и монтаже видео. Умею создавать качественный контент, который полезен для продвижения проектов и привлечения аудитории.</p>
+        <p class="reveal-left reveal-delay-2">Готов работать в команде, делиться идеями и учиться у более опытных коллег. Открыт к новым вызовам и активной работе над проектами.</p>
+    </div>
+</section>
+
+<section class="section" id="education">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">Образование</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+
+    <div class="panel-obrazovaniya reveal-zoom">
+        <div class="kolonka-obrazovaniya">
+            <div class="podpis-obrazovaniya">Учебное заведение</div>
+            <div class="znachenie-obrazovaniya">Стерлитамакский многопрофильный профессиональный колледж</div>
+            <div class="opisanie-obrazovaniya">Среднее профессиональное образование, база 9 классов</div>
+        </div>
+
+        <div class="kolonka-obrazovaniya">
+            <div class="podpis-obrazovaniya">Специальность</div>
+            <div class="znachenie-obrazovaniya">09.07.02 — Информационные системы и программирование</div>
+            <div class="opisanie-obrazovaniya">Упор на backend, работу с базами данных и алгоритмы</div>
+        </div>
+
+        <div class="kolonka-obrazovaniya">
+            <div class="podpis-obrazovaniya">Квалификация</div>
+            <div class="znachenie-obrazovaniya">Разработчик веб и мультимедийных приложений</div>
+            <div class="opisanie-obrazovaniya">Веб-разработка, мультимедиа, программирование</div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="hard">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">Хардскилс</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+
+    <div class="blok-sekcii">
+        <div class="zagolovok-gruppy">Учебная деятельность</div>
+        <div class="ryad-foto-dokumentov">
+            <a href="https://drive.google.com/drive/folders/1YeAd7a7FWJ9DgDDQcofc7YTXlthm_qVg?usp=sharing" target="_blank" class="karta-foto-dokumenta reveal-left">
+                <div class="ramka-foto-dokumenta">
+                    <img src="attestation.jpg" alt="Итоги промежуточной аттестации">
+                </div>
+                <div class="podpis-foto-dokumenta">
+                    <div class="nazvanie-foto-dokumenta">Итоги промежуточной аттестации</div>
+                    <div class="ssylka-foto-dokumenta">Смотреть документ →</div>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/19epbX6cuQeH1y-meWq5_tTbF3xR5GqPF?usp=sharing" target="_blank" class="karta-foto-dokumenta reveal-right">
+                <div class="ramka-foto-dokumenta">
+                    <!-- <img src="demo-exam.jpg" alt=""> -->
+                </div>
+                <div class="podpis-foto-dokumenta">
+                    <div class="nazvanie-foto-dokumenta">Итоги демонстрационного экзамена</div>
+                    <div class="ssylka-foto-dokumenta">Смотреть документ →</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="blok-sekcii">
+        <div class="zagolovok-gruppy">Проектная исследовательская деятельность</div>
+        <div class="setka-proektov">
+            <a href="https://drive.google.com/drive/folders/1o-n_GkFuKbSzYT2PGYcrTesr9PU5lYRW?usp=sharing" target="_blank" class="karta-proekta reveal-tilt">
+                <div class="nomer-proekta">01</div>
+                <div class="telo-proekta">
+                    <div class="nazvanie-proekta">Индивидуальный проект</div>
+                    <div class="opisanie-proekta">Самостоятельная исследовательская работа с практической реализацией.</div>
+                </div>
+                <div class="ssylka-proekta">Смотреть работу <span>→</span></div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/164qSk9VBU-P62JndP8RfMqgyfMKELm9e?usp=sharing" target="_blank" class="karta-proekta reveal-tilt reveal-delay-1">
+                <div class="nomer-proekta">02</div>
+                <div class="telo-proekta">
+                    <div class="nazvanie-proekta">Курсовая работа</div>
+                    <div class="opisanie-proekta">Учебный проект по специальности: исследование, проектирование и защита.</div>
+                </div>
+                <div class="ssylka-proekta">Смотреть проект <span>→</span></div>
+            </a>
+        </div>
+    </div>
+
+    <div class="blok-sekcii">
+        <div class="zagolovok-gruppy">Дополнительное образование</div>
+        <div class="slayder-dop reveal-zoom">
+            <div class="lenta-slaydera" id="lentaSlaydera">
+                <a href="https://drive.google.com/drive/folders/1H6zskE38ILWaOsHPN4rJE_JWj3J7V76i?usp=sharing" target="_blank" class="slayd-dop">
+                    <div class="shapka-slayda">
+                        <span class="badzh-slayda">Видеопроизводство</span>
+                        <span class="nomer-slayda">01</span>
+                    </div>
+                    <div class="nazvanie-slayda">Оператор видеозаписи 3 разряда</div>
+                    <div class="opisanie-slayda">Профессиональное обучение по направлению видеопроизводства</div>
+                    <div class="knopka-slayda">Открыть <span>→</span></div>
+                </a>
+
+                <a href="https://drive.google.com/drive/folders/1Lzg76cbqv2OMQEyPFVpEzIjCQP9FekP1?usp=sharing" target="_blank" class="slayd-dop">
+                    <div class="shapka-slayda">
+                        <span class="badzh-slayda">Портфолио</span>
+                        <span class="nomer-slayda">02</span>
+                    </div>
+                    <div class="nazvanie-slayda">Цифровое портфолио</div>
+                    <div class="opisanie-slayda">Электронное портфолио достижений и работ</div>
+                    <div class="knopka-slayda">Открыть <span>→</span></div>
+                </a>
+            </div>
+
+            <div class="upravlenie-slaydera">
+                <button class="knopka-slaydera" type="button" id="nazadSlayd" aria-label="Назад">←</button>
+                <div class="tochki-slaydera" id="tochkiSlaydera"></div>
+                <button class="knopka-slaydera" type="button" id="vperedSlayd" aria-label="Вперёд">→</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="blok-sekcii">
+        <div class="zagolovok-gruppy">Учебная производственная, преддипломная практика</div>
+        <div class="setka-praktiki">
+            <a href="https://drive.google.com/drive/folders/1FK-A_BgxI9c2_zdwC5-FXY0-pPpFzwkW?usp=sharing" target="_blank" class="karta-praktiki reveal-up">
+                <div class="kod-praktiki">ПМ.01</div>
+                <div class="nazvanie-praktiki">Модуль 01</div>
+                <div class="opisanie-praktiki">Практика по профессиональному модулю</div>
+                <div class="ssylka-praktiki">Открыть →</div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1fDK0HDhoR70jJ3eopA48Y0eBBOmo4vu6?usp=sharing" target="_blank" class="karta-praktiki reveal-up reveal-delay-1">
+                <div class="kod-praktiki">ПМ.02</div>
+                <div class="nazvanie-praktiki">Модуль 02</div>
+                <div class="opisanie-praktiki">Практика по профессиональному модулю</div>
+                <div class="ssylka-praktiki">Открыть →</div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1WfZl-ZqfKe8HvuelMvJ-LMl39yCPhDB4?usp=sharing" target="_blank" class="karta-praktiki reveal-up reveal-delay-2">
+                <div class="kod-praktiki">ПМ.03</div>
+                <div class="nazvanie-praktiki">Модуль 03</div>
+                <div class="opisanie-praktiki">Практика по профессиональному модулю</div>
+                <div class="ssylka-praktiki">Открыть →</div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="soft">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">Софтскилс</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+
+    <div class="blok-sekcii">
+        <div class="zagolovok-gruppy">Культурно-творческая деятельность</div>
+        <div class="setka-soft">
+            <a href="https://drive.google.com/drive/folders/1RoUUnYRH327PaeZu3oGBLKZ4szpPXhLl?usp=sharing" target="_blank" class="karta-soft reveal-up">
+                <div class="ramka-logotipa"><img src="soft-1.png" alt="Мечты о будущем"></div>
+                <div class="nazvanie-soft">Международный конкурс видеоэссе «Мечты о будущем»</div>
+                <div class="rezultat-soft">1 место · 2026</div>
+                <div class="ssylka-soft">Посмотреть <span>→</span></div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1aQjPtVDFBTJrH29k3x-hxvJAyrpR1POH?usp=sharing" target="_blank" class="karta-soft reveal-up reveal-delay-1">
+                <div class="ramka-logotipa"><img src="soft-2.png" alt="СМЕНА-ПРОФЕССиУМ"></div>
+                <div class="nazvanie-soft">Республиканский конкурс видеороликов «Профессия объединяет: мы — Россия» </div>
+                <div class="rezultat-soft">3 место · 2026</div>
+                <div class="ssylka-soft">Посмотреть <span>→</span></div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1u5WnmcnFm1ioUfML0xic66f58tg5FI6t?usp=sharing" target="_blank" class="karta-soft reveal-up reveal-delay-2">
+                <div class="ramka-logotipa"><img src="soft-3.png" alt="Профессия объединяет"></div>
+                <div class="nazvanie-soft">Итоговый (Межрегиональный) этап Чемпионата по профессиональному мастерству «Профессионалы»</div>
+                <div class="rezultat-soft">3 место · 2026</div>
+                <div class="ssylka-soft">Посмотреть <span>→</span></div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1CkJg-XS47u2J2JNU2quWhhhFE6VBE75t?usp=sharing" target="_blank" class="karta-soft reveal-up reveal-delay-1">
+                <div class="ramka-logotipa"><img src="soft-4.png" alt="Создавая будущее"></div>
+                <div class="nazvanie-soft">Всероссийский профориентационный конкурс «СМЕНА-ПРОФЕССиУМ»</div>
+                <div class="rezultat-soft">2026</div>
+                <div class="ssylka-soft">Посмотреть <span>→</span></div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1y9IrmaZtF5aSpTkx-gU7qnGWcVyyqVZr?usp=sharing" target="_blank" class="karta-soft reveal-up reveal-delay-2">
+                <div class="ramka-logotipa"><img src="soft-5.png" alt="Награды за период обучения"></div>
+                <div class="nazvanie-soft">Участие в конкурсах без призовых мест</div>
+                <div class="rezultat-soft">2024–2026</div>
+                <div class="ssylka-soft">Посмотреть <span>→</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">Обратная связь</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+
+    <div class="centr-formy">
+        <form class="contact-form reveal-zoom" id="formaObratnoySvyazi">
+            <input type="hidden" name="access_key" value="9881e9b5-fed6-462e-b80e-06ae9535a2a9">
+            <input type="hidden" name="subject" value="Новое сообщение с портфолио">
+            <input type="checkbox" name="botcheck" style="display:none">
+
+            <div class="ryad-formy">
+                <div class="polya-formy">
+                    <label for="cf-name">Ваше имя</label>
+                    <input id="cf-name" type="text" name="name" placeholder="Как к вам обращаться" required>
+                </div>
+                <div class="polya-formy">
+                    <label for="cf-email">Ваш email</label>
+                    <input id="cf-email" type="email" name="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div class="polya-formy">
+                <label for="cf-phone">Телефон</label>
+                <input id="cf-phone" type="tel" name="phone" placeholder="+7 (___) ___-__-__">
+            </div>
+
+            <div class="polya-formy">
+                <label for="cf-msg">Комментарий</label>
+                <textarea id="cf-msg" name="message" placeholder="Напишите сообщение..." required></textarea>
+            </div>
+
+            <div class="soobshchenie-formy" id="soobshchenieFormy" aria-live="polite"></div>
+
+            <button type="submit" class="knopka-otpravki" id="knopkaOtpravki">
+                Отправить
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="qr-section" id="qr">
+    <div class="shapka-sekcii">
+        <div class="nazvanie-sekcii">QR</div>
+        <div class="liniya-sekcii"></div>
+    </div>
+
+    <div class="centr-qr">
+        <div class="ramka-qr reveal-zoom">
+            <img src="qr.jpg" alt="QR-код портфолио">
+        </div>
+    </div>
+</section>
+
+<script>
+    // Слайдер дополнительного образования
+    (function () {
+        const lenta = document.getElementById('lentaSlaydera');
+        const nazad = document.getElementById('nazadSlayd');
+        const vpered = document.getElementById('vperedSlayd');
+        const tochki = document.getElementById('tochkiSlaydera');
+        if (!lenta || !nazad || !vpered || !tochki) return;
+
+        const slaydy = Array.from(lenta.children);
+
+        function shirinaSlayda() {
+            return slaydy[0].getBoundingClientRect().width + 16;
+        }
+
+        function tekushiyIndex() {
+            return Math.round(lenta.scrollLeft / shirinaSlayda());
+        }
+
+        function postroitTochki() {
+            tochki.innerHTML = '';
+            slaydy.forEach((_, i) => {
+                const t = document.createElement('div');
+                t.className = 'tochka-slaydera';
+                t.addEventListener('click', () => {
+                    lenta.scrollTo({ left: i * shirinaSlayda(), behavior: 'smooth' });
+                });
+                tochki.appendChild(t);
+            });
+            obnovitTochki();
+        }
+
+        function obnovitTochki() {
+            const idx = tekushiyIndex();
+            Array.from(tochki.children).forEach((t, i) => {
+                t.classList.toggle('active', i === idx);
+            });
+        }
+
+        nazad.addEventListener('click', () => {
+            const idx = tekushiyIndex();
+            if (idx > 0) lenta.scrollTo({ left: (idx - 1) * shirinaSlayda(), behavior: 'smooth' });
+        });
+
+        vpered.addEventListener('click', () => {
+            const idx = tekushiyIndex();
+            if (idx < slaydy.length - 1) lenta.scrollTo({ left: (idx + 1) * shirinaSlayda(), behavior: 'smooth' });
+        });
+
+        lenta.addEventListener('scroll', obnovitTochki, { passive: true });
+        window.addEventListener('resize', postroitTochki);
+
+        postroitTochki();
+    })();
+
+    // Активный пункт меню при скролле
+    (function () {
+        const ssylki = Array.from(document.querySelectorAll('nav a'));
+        const sekcii = ssylki
+            .map(link => {
+                const id = link.getAttribute('href');
+                if (!id || !id.startsWith('#')) return null;
+                const el = document.querySelector(id);
+                return el ? { link, el } : null;
+            })
+            .filter(Boolean);
+
+        function priSkrolle() {
+            const poziciya = window.scrollY + 140;
+            let tekushaya = sekcii[0];
+            sekcii.forEach(s => {
+                if (s.el.offsetTop <= poziciya) tekushaya = s;
+            });
+            ssylki.forEach(l => l.classList.remove('active'));
+            if (tekushaya) tekushaya.link.classList.add('active');
+        }
+
+        window.addEventListener('scroll', priSkrolle, { passive: true });
+        priSkrolle();
+    })();
+
+    // Появление элементов при скролле — медленное и только при движении вниз
+    (function () {
+        const animiruemye = Array.from(document.querySelectorAll('[class*="reveal-"]'));
+        if (!animiruemye.length) return;
+
+        let poslednyayaPoziciya = window.scrollY;
+        let napravlenie = 'down';
+        let zanyato = false;
+
+        function vZone(el) {
+            const r = el.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            return r.top < vh * 0.9 && r.bottom > vh * 0.1;
+        }
+
+        function obrabotat() {
+            animiruemye.forEach((el) => {
+                const vZoneElementa = vZone(el);
+
+                if (vZoneElementa) {
+                    if (!el.classList.contains('is-visible')) {
+                        if (napravlenie === 'down') {
+                            el.classList.add('is-visible');
+                        } else {
+                            el.style.transition = 'none';
+                            el.classList.add('is-visible');
+                            requestAnimationFrame(() => {
+                                requestAnimationFrame(() => {
+                                    el.style.transition = '';
+                                });
+                            });
+                        }
+                    }
+                } else {
+                    if (napravlenie === 'down' && el.classList.contains('is-visible')) {
+                        el.classList.remove('is-visible');
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            const tekushaya = window.scrollY;
+            napravlenie = tekushaya > poslednyayaPoziciya ? 'down' : 'up';
+            poslednyayaPoziciya = tekushaya;
+
+            if (zanyato) return;
+            zanyato = true;
+            requestAnimationFrame(() => {
+                obrabotat();
+                zanyato = false;
+            });
+        }, { passive: true });
+
+        window.addEventListener('resize', obrabotat);
+        obrabotat();
+    })();
+
+    // Отправка формы обратной связи через Web3Forms
+    (function () {
+        const forma = document.getElementById('formaObratnoySvyazi');
+        const soobshchenie = document.getElementById('soobshchenieFormy');
+        const knopka = document.getElementById('knopkaOtpravki');
+        if (!forma || !soobshchenie || !knopka) return;
+
+        forma.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            soobshchenie.className = 'soobshchenie-formy';
+            soobshchenie.textContent = '';
+
+            const dannye = new FormData(forma);
+            const knopkaTekst = knopka.innerHTML;
+            knopka.disabled = true;
+            knopka.textContent = 'Отправка...';
+
+            try {
+                const otvet = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(Object.fromEntries(dannye))
+                });
+
+                const rezultat = await otvet.json();
+
+                if (rezultat.success) {
+                    soobshchenie.textContent = 'Спасибо! Сообщение отправлено, скоро отвечу.';
+                    soobshchenie.classList.add('uspeh');
+                    forma.reset();
+                } else {
+                    soobshchenie.textContent = 'Не удалось отправить. Попробуйте ещё раз.';
+                    soobshchenie.classList.add('oshibka');
+                }
+            } catch (err) {
+                soobshchenie.textContent = 'Ошибка сети. Проверьте подключение и попробуйте снова.';
+                soobshchenie.classList.add('oshibka');
+            } finally {
+                knopka.disabled = false;
+                knopka.innerHTML = knopkaTekst;
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
