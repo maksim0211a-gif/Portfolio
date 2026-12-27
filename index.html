@@ -16,7 +16,7 @@
             --accent-teal: #14b8a6;
             --card-bg: rgba(255, 255, 255, 0.05);
             --card-border: rgba(255, 255, 255, 0.11);
-            --side-padding: clamp(20px, 8vw, 160px);
+            --side-padding: clamp(24px, 9vw, 220px);
         }
 
         /* ===== БАЗА ===== */
@@ -54,7 +54,7 @@
 
         header, .hero, .section, .contact-section, .qr-section { position: relative; z-index: 1; }
 
-        section[id], #top { scroll-margin-top: 110px; }
+        section[id], #top { scroll-margin-top: 160px; }
 
         /* ===== ХЕДЕР ===== */
         header {
@@ -64,14 +64,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 24px var(--side-padding);
+            padding: 32px var(--side-padding);
             border-bottom: 1px solid var(--card-border);
             background: rgba(13, 12, 29, 0.75);
             backdrop-filter: blur(12px);
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 34px;
             font-weight: 800;
             text-decoration: none;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
@@ -84,18 +84,18 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: flex-end;
-            gap: 28px;
+            gap: 38px;
         }
 
         nav a {
             color: var(--text-muted);
             text-decoration: none;
             font-weight: 600;
-            font-size: 15px;
+            font-size: 20px;
             transition: color 0.2s;
             white-space: nowrap;
-            padding-bottom: 4px;
-            border-bottom: 2px solid transparent;
+            padding-bottom: 6px;
+            border-bottom: 3px solid transparent;
         }
 
         nav a:hover, nav a.active {
@@ -108,19 +108,19 @@
             display: flex;
             align-items: stretch;
             justify-content: flex-start;
-            gap: clamp(32px, 5vw, 80px);
+            gap: clamp(44px, 7vw, 110px);
             width: 100%;
-            padding: 56px var(--side-padding);
+            padding: 78px var(--side-padding);
         }
 
         .foto-geroya {
-            width: 400px;
-            height: 474px;
+            width: 560px;
+            height: 660px;
             flex-shrink: 0;
-            border-radius: 26px;
+            border-radius: 36px;
             overflow: hidden;
             border: 1px solid var(--card-border);
-            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 30px 74px rgba(0, 0, 0, 0.5);
             align-self: flex-start;
         }
 
@@ -128,21 +128,21 @@
 
         .soderzhimoe-geroya {
             flex: 1;
-            max-width: 640px;
+            max-width: 900px;
             min-width: 0;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 28px;
-            min-height: 474px;
+            gap: 40px;
+            min-height: 660px;
         }
 
         .zagolovok-geroya h1 {
-            font-size: clamp(32px, 3.8vw, 48px);
+            font-size: clamp(46px, 5.2vw, 68px);
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.8px;
-            margin-bottom: 12px;
+            line-height: 1.1;
+            letter-spacing: -1.2px;
+            margin-bottom: 18px;
         }
 
         .gradient-text {
@@ -153,19 +153,19 @@
 
         .zagolovok-geroya p {
             color: var(--text-muted);
-            font-size: clamp(15px, 1.4vw, 18px);
-            line-height: 1.6;
-            max-width: 560px;
+            font-size: clamp(21px, 1.9vw, 26px);
+            line-height: 1.55;
+            max-width: 800px;
         }
 
-        .tegi-navykov { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tegi-navykov { display: flex; flex-wrap: wrap; gap: 14px; }
 
         .tag {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            padding: 9px 18px;
+            padding: 13px 26px;
             border-radius: 100px;
-            font-size: 14px;
+            font-size: 20px;
             font-weight: 500;
             transition: all 0.2s ease;
             white-space: nowrap;
@@ -174,12 +174,12 @@
         .tag:hover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
 
         /* ===== КОНТАКТЫ В ГЕРОЕ ===== */
-        .blok-kontaktov { display: flex; flex-direction: column; gap: 14px; }
+        .blok-kontaktov { display: flex; flex-direction: column; gap: 20px; }
 
         .podpis-kontaktov {
-            font-size: 12px;
+            font-size: 16px;
             text-transform: uppercase;
-            letter-spacing: 1.4px;
+            letter-spacing: 2px;
             color: var(--text-muted);
             font-weight: 600;
         }
@@ -187,17 +187,17 @@
         .setka-kontaktov {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            gap: 18px;
         }
 
         .karta-kontakta {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 18px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
-            padding: 14px 16px;
-            border-radius: 14px;
+            padding: 20px 22px;
+            border-radius: 20px;
             text-decoration: none;
             color: var(--text-main);
             transition: all 0.25s ease;
@@ -207,13 +207,13 @@
         .karta-kontakta:hover {
             border-color: var(--accent-purple);
             background: rgba(168, 85, 247, 0.08);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
         .ikonka-kontakta {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
             background: rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
@@ -222,18 +222,20 @@
             color: var(--accent-blue);
         }
 
+        .ikonka-kontakta svg { width: 26px; height: 26px; }
+
         .tekst-kontakta {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
             min-width: 0;
             user-select: text;
         }
 
-        .podpis-kontakta { font-size: 11px; color: var(--text-muted); user-select: text; }
+        .podpis-kontakta { font-size: 15px; color: var(--text-muted); user-select: text; }
 
         .znachenie-kontakta {
-            font-size: 14px;
+            font-size: 20px;
             font-weight: 600;
             white-space: nowrap;
             overflow: hidden;
@@ -246,32 +248,32 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 14px;
             width: 100%;
-            padding: 15px 22px;
-            border-radius: 14px;
+            padding: 22px 32px;
+            border-radius: 20px;
             text-decoration: none;
-            font-size: 15px;
+            font-size: 21px;
             font-weight: 700;
             color: #0d0c1d;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 12px 34px rgba(56, 189, 248, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
-            margin-top: 4px;
+            margin-top: 6px;
         }
 
-        .knopka-rezume:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35); }
-        .knopka-rezume svg { flex-shrink: 0; }
+        .knopka-rezume:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(168, 85, 247, 0.35); }
+        .knopka-rezume svg { width: 26px; height: 26px; flex-shrink: 0; }
 
         /* ===== ОБЩИЕ СЕКЦИИ ===== */
-        .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 56px; }
+        .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 78px; }
 
-        .shapka-sekcii { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+        .shapka-sekcii { display: flex; align-items: center; gap: 26px; margin-bottom: 32px; }
 
         .nazvanie-sekcii {
-            font-size: 12px;
+            font-size: 17px;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
             color: var(--text-muted);
             font-weight: 700;
             white-space: nowrap;
@@ -279,35 +281,35 @@
 
         .liniya-sekcii { flex: 1; height: 1px; background: linear-gradient(90deg, var(--card-border), transparent); }
 
-        .blok-sekcii { margin-bottom: 46px; }
+        .blok-sekcii { margin-bottom: 64px; }
         .blok-sekcii:last-child { margin-bottom: 0; }
 
         .zagolovok-gruppy {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-size: 13px;
+            gap: 18px;
+            font-size: 18px;
             text-transform: uppercase;
-            letter-spacing: 1.8px;
+            letter-spacing: 2.5px;
             font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 18px;
+            margin-bottom: 26px;
         }
 
         .zagolovok-gruppy::before {
             content: '';
-            width: 22px;
-            height: 2px;
-            border-radius: 2px;
+            width: 32px;
+            height: 3px;
+            border-radius: 3px;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
         }
 
         /* ===== ОБО МНЕ ===== */
-        .tekst-obo-mne { display: flex; flex-direction: column; gap: 16px; max-width: 100%; }
+        .tekst-obo-mne { display: flex; flex-direction: column; gap: 24px; max-width: 100%; }
 
         .tekst-obo-mne p {
             color: #c9c9dc;
-            font-size: clamp(14px, 1.15vw, 16px);
+            font-size: clamp(20px, 1.6vw, 23px);
             line-height: 1.75;
             text-align: left;
         }
@@ -317,7 +319,7 @@
             position: relative;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            border-radius: 20px;
+            border-radius: 28px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
             overflow: hidden;
@@ -327,7 +329,7 @@
             content: '';
             position: absolute;
             left: 0; top: 0; bottom: 0;
-            width: 3px;
+            width: 4px;
             background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
             z-index: 2;
         }
@@ -336,15 +338,15 @@
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 22px 26px 22px 32px;
+            gap: 12px;
+            padding: 32px 36px 32px 44px;
             transition: background 0.3s ease;
         }
 
         .kolonka-obrazovaniya + .kolonka-obrazovaniya::before {
             content: '';
             position: absolute;
-            left: 0; top: 18px; bottom: 18px;
+            left: 0; top: 26px; bottom: 26px;
             width: 1px;
             background: linear-gradient(180deg, transparent, var(--card-border) 15%, var(--card-border) 85%, transparent);
         }
@@ -352,16 +354,16 @@
         .kolonka-obrazovaniya:hover { background: rgba(56, 189, 248, 0.045); }
 
         .podpis-obrazovaniya {
-            font-size: 11px;
+            font-size: 15px;
             text-transform: uppercase;
-            letter-spacing: 1.3px;
+            letter-spacing: 2px;
             color: var(--text-muted);
             font-weight: 700;
             white-space: nowrap;
         }
 
         .znachenie-obrazovaniya {
-            font-size: 15px;
+            font-size: 21px;
             font-weight: 700;
             line-height: 1.35;
             color: var(--text-main);
@@ -373,7 +375,7 @@
         }
 
         .opisanie-obrazovaniya {
-            font-size: 13px;
+            font-size: 18px;
             line-height: 1.5;
             color: var(--text-muted);
             min-height: calc(1.5em * 2);
@@ -384,16 +386,16 @@
         }
 
         /* ===== ХАРДСКИЛС: ДОКУМЕНТЫ ===== */
-        .ryad-foto-dokumentov { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .ryad-foto-dokumentov { display: flex; justify-content: center; gap: 34px; flex-wrap: wrap; }
 
         .karta-foto-dokumenta {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            padding: 16px;
-            width: 280px;
-            border-radius: 18px;
+            gap: 18px;
+            padding: 22px;
+            width: 400px;
+            border-radius: 26px;
             border: 1px solid var(--card-border);
             background: rgba(255, 255, 255, 0.03);
             text-decoration: none;
@@ -402,16 +404,16 @@
         }
 
         .karta-foto-dokumenta:hover {
-            transform: translateY(-5px);
+            transform: translateY(-7px);
             border-color: var(--accent-blue);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
         }
 
         .ramka-foto-dokumenta {
             width: 100%;
             aspect-ratio: 210 / 297;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: 14px;
             background: rgba(255, 255, 255, 0.04);
         }
 
@@ -422,21 +424,21 @@
 
         .karta-foto-dokumenta:hover .ramka-foto-dokumenta img { transform: scale(1.04); }
 
-        .podpis-foto-dokumenta { text-align: center; display: flex; flex-direction: column; gap: 2px; }
-        .nazvanie-foto-dokumenta { font-size: 14px; font-weight: 700; line-height: 1.3; }
-        .ssylka-foto-dokumenta { font-size: 12px; color: var(--text-muted); }
+        .podpis-foto-dokumenta { text-align: center; display: flex; flex-direction: column; gap: 4px; }
+        .nazvanie-foto-dokumenta { font-size: 20px; font-weight: 700; line-height: 1.3; }
+        .ssylka-foto-dokumenta { font-size: 17px; color: var(--text-muted); }
 
         /* ===== ХАРДСКИЛС: ПРОЕКТЫ ===== */
-        .setka-proektov { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+        .setka-proektov { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 
         .karta-proekta {
             position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 28px;
-            padding: 26px 26px 24px;
-            border-radius: 20px;
+            gap: 40px;
+            padding: 36px 36px 34px;
+            border-radius: 28px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
             text-decoration: none;
@@ -449,53 +451,53 @@
             content: '';
             position: absolute;
             left: 0; top: 0; bottom: 0;
-            width: 3px;
+            width: 4px;
             background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
             opacity: 0.8;
         }
 
         .karta-proekta:hover {
-            transform: translateY(-5px);
+            transform: translateY(-7px);
             border-color: var(--accent-purple);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
         }
 
         .nomer-proekta {
             position: absolute;
-            top: 18px; right: 22px;
-            font-size: 12px;
+            top: 26px; right: 32px;
+            font-size: 17px;
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             color: rgba(255,255,255,0.25);
         }
 
-        .telo-proekta { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
-        .nazvanie-proekta { font-size: 19px; font-weight: 700; line-height: 1.3; }
-        .opisanie-proekta { font-size: 13.5px; color: var(--text-muted); line-height: 1.5; max-width: 90%; }
+        .telo-proekta { display: flex; flex-direction: column; gap: 10px; padding-top: 8px; }
+        .nazvanie-proekta { font-size: 27px; font-weight: 700; line-height: 1.3; }
+        .opisanie-proekta { font-size: 19px; color: var(--text-muted); line-height: 1.5; max-width: 90%; }
 
         .ssylka-proekta {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 12.5px;
+            gap: 12px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--accent-blue);
         }
 
         .ssylka-proekta span { transition: transform 0.25s ease; display: inline-block; }
-        .karta-proekta:hover .ssylka-proekta span { transform: translateX(4px); }
+        .karta-proekta:hover .ssylka-proekta span { transform: translateX(6px); }
 
         /* ===== СЛАЙДЕР ДОП. ОБРАЗОВАНИЯ ===== */
         .slayder-dop { display: flex; flex-direction: column; align-items: center; }
 
         .lenta-slaydera {
             display: flex;
-            gap: 16px;
+            gap: 22px;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
-            padding: 4px 0 6px;
-            width: min(100%, 460px);
+            padding: 6px 0 10px;
+            width: min(100%, 640px);
             scrollbar-width: none;
         }
 
@@ -507,9 +509,9 @@
             scroll-snap-align: center;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            padding: 26px 26px 22px;
-            border-radius: 18px;
+            gap: 14px;
+            padding: 36px 36px 30px;
+            border-radius: 26px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
             text-decoration: none;
@@ -522,62 +524,62 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 2px;
+            height: 3px;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), transparent);
         }
 
         .slayd-dop:hover {
             border-color: var(--accent-blue);
             background: rgba(56, 189, 248, 0.06);
-            transform: translateY(-3px);
+            transform: translateY(-4px);
         }
 
-        .shapka-slayda { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .shapka-slayda { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 
         .badzh-slayda {
-            font-size: 11px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             color: var(--accent-blue);
-            padding: 4px 10px;
+            padding: 6px 14px;
             border-radius: 100px;
             background: rgba(56, 189, 248, 0.10);
             border: 1px solid rgba(56, 189, 248, 0.25);
         }
 
-        .nomer-slayda { font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.25); }
-        .nazvanie-slayda { font-size: 18px; font-weight: 700; line-height: 1.3; }
-        .opisanie-slayda { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+        .nomer-slayda { font-size: 17px; font-weight: 800; color: rgba(255,255,255,0.25); }
+        .nazvanie-slayda { font-size: 26px; font-weight: 700; line-height: 1.3; }
+        .opisanie-slayda { font-size: 19px; color: var(--text-muted); line-height: 1.5; }
 
         .knopka-slayda {
-            margin-top: 4px;
+            margin-top: 6px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 13px;
+            gap: 12px;
+            font-size: 19px;
             font-weight: 700;
             color: var(--accent-blue);
         }
 
         .knopka-slayda span { transition: transform 0.25s ease; display: inline-block; }
-        .slayd-dop:hover .knopka-slayda span { transform: translateX(4px); }
+        .slayd-dop:hover .knopka-slayda span { transform: translateX(6px); }
 
         .upravlenie-slaydera {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            width: min(100%, 460px);
-            margin-top: 14px;
+            width: min(100%, 640px);
+            margin-top: 20px;
         }
 
         .knopka-slaydera {
-            width: 38px; height: 38px;
-            border-radius: 10px;
+            width: 54px; height: 54px;
+            border-radius: 14px;
             border: 1px solid var(--card-border);
             background: var(--card-bg);
             color: var(--text-main);
-            font-size: 16px;
+            font-size: 24px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -587,10 +589,10 @@
 
         .knopka-slaydera:hover { border-color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
 
-        .tochki-slaydera { display: flex; gap: 8px; align-items: center; }
+        .tochki-slaydera { display: flex; gap: 12px; align-items: center; }
 
         .tochka-slaydera {
-            width: 8px; height: 8px;
+            width: 12px; height: 12px;
             border-radius: 50%;
             background: rgba(255,255,255,0.2);
             transition: all 0.25s ease;
@@ -598,21 +600,21 @@
         }
 
         .tochka-slaydera.active {
-            width: 22px;
+            width: 32px;
             border-radius: 100px;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
         }
 
         /* ===== ПРАКТИКА ===== */
-        .setka-praktiki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .setka-praktiki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 
         .karta-praktiki {
             position: relative;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 26px 24px;
-            border-radius: 20px;
+            gap: 12px;
+            padding: 36px 34px;
+            border-radius: 28px;
             border: 1px solid var(--card-border);
             background: rgba(255, 255, 255, 0.03);
             text-decoration: none;
@@ -624,10 +626,10 @@
         .karta-praktiki::after {
             content: '';
             position: absolute;
-            right: -30px; bottom: -30px;
-            width: 120px; height: 120px;
+            right: -40px; bottom: -40px;
+            width: 170px; height: 170px;
             border-radius: 50%;
-            filter: blur(30px);
+            filter: blur(40px);
             opacity: 0.35;
             transition: opacity 0.3s ease;
         }
@@ -636,13 +638,13 @@
         .karta-praktiki:nth-child(2)::after { background: var(--accent-teal); }
         .karta-praktiki:nth-child(3)::after { background: var(--accent-purple); }
 
-        .karta-praktiki:hover { transform: translateY(-6px); }
+        .karta-praktiki:hover { transform: translateY(-8px); }
         .karta-praktiki:hover::after { opacity: 0.6; }
         .karta-praktiki:nth-child(1):hover { border-color: var(--accent-blue); }
         .karta-praktiki:nth-child(2):hover { border-color: var(--accent-teal); }
         .karta-praktiki:nth-child(3):hover { border-color: var(--accent-purple); }
 
-        .kod-praktiki { font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.5px; }
+        .kod-praktiki { font-size: 48px; font-weight: 800; line-height: 1; letter-spacing: -1px; }
 
         .karta-praktiki:nth-child(1) .kod-praktiki {
             background: linear-gradient(135deg, var(--accent-blue), #7dd3fc);
@@ -658,25 +660,25 @@
         }
 
         .nazvanie-praktiki {
-            font-size: 12px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.6px;
         }
 
-        .opisanie-praktiki { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
+        .opisanie-praktiki { font-size: 18px; color: var(--text-muted); line-height: 1.45; }
 
         .ssylka-praktiki {
             margin-top: auto;
-            padding-top: 10px;
-            font-size: 12px;
+            padding-top: 14px;
+            font-size: 17px;
             font-weight: 700;
             color: var(--accent-blue);
         }
 
         /* ===== СОФТСКИЛС ===== */
-        .setka-soft { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+        .setka-soft { display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px; }
 
         .karta-soft {
             grid-column: span 2;
@@ -685,9 +687,9 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 12px;
-            padding: 22px 20px 20px;
-            border-radius: 20px;
+            gap: 18px;
+            padding: 32px 28px 28px;
+            border-radius: 28px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
             text-decoration: none;
@@ -703,68 +705,67 @@
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
-            height: 2px;
+            height: 3px;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), transparent);
             opacity: 0;
             transition: opacity 0.3s ease;
         }
 
         .karta-soft:hover {
-            transform: translateY(-5px);
+            transform: translateY(-7px);
             border-color: var(--accent-blue);
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
         }
 
         .karta-soft:hover::before { opacity: 1; }
 
-                    /* ЛОГОТИП: без рамки, единый размер, вписывание без искажений */
-            .ramka-logotipa {
-                width: 96px;
-                height: 96px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-                overflow: hidden;
-                background: transparent;
-                border: none;
-                padding: 0;
-            }
+        .ramka-logotipa {
+            width: 144px;
+            height: 144px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
 
-            .ramka-logotipa img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                display: block;
-            }
+        .ramka-logotipa img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
 
-        .nazvanie-soft { font-size: 15px; font-weight: 700; line-height: 1.35; min-height: calc(1.35em * 3); }
-        .rezultat-soft { font-size: 12.5px; color: var(--text-muted); line-height: 1.45; }
+        .nazvanie-soft { font-size: 22px; font-weight: 700; line-height: 1.35; min-height: calc(1.35em * 3); }
+        .rezultat-soft { font-size: 18px; color: var(--text-muted); line-height: 1.45; }
 
         .ssylka-soft {
             margin-top: auto;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
+            gap: 10px;
+            font-size: 18px;
             font-weight: 700;
             color: var(--accent-blue);
         }
 
         .ssylka-soft span { transition: transform 0.25s ease; display: inline-block; }
-        .karta-soft:hover .ssylka-soft span { transform: translateX(4px); }
+        .karta-soft:hover .ssylka-soft span { transform: translateX(6px); }
 
         /* ===== ОБРАТНАЯ СВЯЗЬ ===== */
         .centr-formy { display: flex; justify-content: center; }
 
         .contact-form {
             position: relative;
-            width: min(100%, 680px);
+            width: min(100%, 960px);
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            padding: 26px 28px;
-            border-radius: 20px;
+            gap: 22px;
+            padding: 40px 42px;
+            border-radius: 28px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
             overflow: hidden;
@@ -774,17 +775,17 @@
             content: '';
             position: absolute;
             left: 0; top: 0; bottom: 0;
-            width: 3px;
+            width: 4px;
             background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
         }
 
-        .ryad-formy { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .polya-formy { display: flex; flex-direction: column; gap: 6px; }
+        .ryad-formy { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .polya-formy { display: flex; flex-direction: column; gap: 10px; }
 
         .polya-formy label {
-            font-size: 11px;
+            font-size: 16px;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.8px;
             color: var(--text-muted);
             font-weight: 700;
         }
@@ -794,16 +795,16 @@
             width: 100%;
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 12px 14px;
+            border-radius: 16px;
+            padding: 18px 20px;
             color: var(--text-main);
             font-family: inherit;
-            font-size: 14px;
+            font-size: 20px;
             outline: none;
             transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .polya-formy textarea { resize: vertical; min-height: 110px; }
+        .polya-formy textarea { resize: vertical; min-height: 160px; }
 
         .polya-formy input:focus,
         .polya-formy textarea:focus {
@@ -819,38 +820,40 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 13px 28px;
-            border-radius: 12px;
+            gap: 14px;
+            padding: 20px 42px;
+            border-radius: 16px;
             border: none;
             cursor: pointer;
             font-family: inherit;
-            font-size: 14px;
+            font-size: 20px;
             font-weight: 700;
             color: #0d0c1d;
             background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
-            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+            box-shadow: 0 12px 34px rgba(56, 189, 248, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
-            margin-top: 6px;
+            margin-top: 8px;
         }
 
         .knopka-otpravki:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(168, 85, 247, 0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 42px rgba(168, 85, 247, 0.35);
         }
+
+        .knopka-otpravki svg { width: 24px; height: 24px; }
 
         /* ===== QR ===== */
         .centr-qr { display: flex; justify-content: center; }
 
         .ramka-qr {
             position: relative;
-            width: min(100%, 260px);
+            width: min(100%, 380px);
             aspect-ratio: 1 / 1;
-            padding: 14px;
-            border-radius: 22px;
+            padding: 20px;
+            border-radius: 30px;
             border: 1px solid var(--card-border);
             background: linear-gradient(135deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
-            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
             overflow: hidden;
         }
 
@@ -858,7 +861,7 @@
             content: '';
             position: absolute;
             left: 0; top: 0; bottom: 0;
-            width: 3px;
+            width: 4px;
             background: linear-gradient(180deg, var(--accent-blue), var(--accent-purple));
         }
 
@@ -866,9 +869,9 @@
             width: 100%; height: 100%;
             object-fit: contain;
             display: block;
-            border-radius: 10px;
+            border-radius: 14px;
             background: #ffffff;
-            padding: 6px;
+            padding: 8px;
         }
 
         /* ===== АНИМАЦИИ ===== */
@@ -911,91 +914,91 @@
         }
 
         /* ===== АДАПТИВ ===== */
-        @media (max-width: 1100px) {
-            .foto-geroya { width: 340px; height: 403px; }
-            .soderzhimoe-geroya { min-height: 403px; }
+        @media (max-width: 1200px) {
+            .foto-geroya { width: 460px; height: 542px; }
+            .soderzhimoe-geroya { min-height: 542px; }
         }
 
         @media (max-width: 900px) {
-            header { padding: 18px var(--side-padding); }
-            .logo { font-size: 20px; }
-            nav { gap: 18px; }
-            nav a { font-size: 14px; }
+            header { padding: 22px var(--side-padding); }
+            .logo { font-size: 24px; }
+            nav { gap: 22px; }
+            nav a { font-size: 16px; }
 
-            .hero { flex-direction: column; align-items: center; text-align: center; gap: 28px; padding: 36px var(--side-padding); }
-            .foto-geroya { width: min(60vw, 280px); height: auto; aspect-ratio: 400 / 474; align-self: center; }
-            .soderzhimoe-geroya { min-height: auto; max-width: 100%; justify-content: flex-start; gap: 20px; }
+            .hero { flex-direction: column; align-items: center; text-align: center; gap: 36px; padding: 44px var(--side-padding); }
+            .foto-geroya { width: min(65vw, 360px); height: auto; aspect-ratio: 400 / 474; align-self: center; }
+            .soderzhimoe-geroya { min-height: auto; max-width: 100%; justify-content: flex-start; gap: 26px; }
             .tegi-navykov { justify-content: center; }
             .setka-kontaktov { grid-template-columns: 1fr; text-align: left; }
             .zagolovok-geroya p { margin: 0 auto; }
 
             .panel-obrazovaniya { grid-template-columns: 1fr; }
             .kolonka-obrazovaniya + .kolonka-obrazovaniya::before {
-                left: 24px; right: 24px; top: 0; bottom: auto;
+                left: 32px; right: 32px; top: 0; bottom: auto;
                 width: auto; height: 1px;
                 background: linear-gradient(90deg, transparent, var(--card-border) 15%, var(--card-border) 85%, transparent);
             }
-            .kolonka-obrazovaniya { padding: 18px 22px 18px 26px; }
+            .kolonka-obrazovaniya { padding: 24px 30px 24px 36px; }
             .znachenie-obrazovaniya, .opisanie-obrazovaniya { min-height: auto; -webkit-line-clamp: unset; display: block; }
 
             .setka-proektov, .setka-praktiki { grid-template-columns: 1fr; }
-            .ryad-foto-dokumentov { gap: 18px; }
+            .ryad-foto-dokumentov { gap: 24px; }
 
             .setka-soft { grid-template-columns: repeat(2, 1fr); }
             .karta-soft, .karta-soft:nth-child(4), .karta-soft:nth-child(5) { grid-column: auto; }
         }
 
         @media (max-width: 768px) {
-            header { flex-direction: column; gap: 12px; padding: 16px var(--side-padding); }
-            .logo { font-size: 18px; }
-            nav { gap: 14px; justify-content: center; flex-wrap: wrap; width: 100%; }
-            nav a { font-size: 13px; }
+            header { flex-direction: column; gap: 16px; padding: 20px var(--side-padding); }
+            .logo { font-size: 22px; }
+            nav { gap: 18px; justify-content: center; flex-wrap: wrap; width: 100%; }
+            nav a { font-size: 15px; }
 
-            .hero { padding: 28px var(--side-padding); gap: 24px; }
-            .foto-geroya { width: min(65vw, 260px); align-self: center; }
-            .zagolovok-geroya h1 { font-size: clamp(28px, 6vw, 36px); }
-            .zagolovok-geroya p { font-size: 15px; }
+            .hero { padding: 34px var(--side-padding); gap: 28px; }
+            .foto-geroya { width: min(72vw, 320px); align-self: center; }
+            .zagolovok-geroya h1 { font-size: clamp(34px, 7vw, 44px); }
+            .zagolovok-geroya p { font-size: 18px; }
 
-            .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 44px; }
+            .section, .contact-section, .qr-section { padding: 0 var(--side-padding) 54px; }
             .setka-soft { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 600px) {
-            nav { gap: 12px; }
-            nav a { font-size: 12.5px; }
+            nav { gap: 14px; }
+            nav a { font-size: 14px; }
 
-            .hero { padding: 24px var(--side-padding); gap: 20px; }
-            .foto-geroya { width: min(75vw, 240px); align-self: center; }
-            .zagolovok-geroya h1 { font-size: clamp(26px, 7vw, 32px); }
-            .zagolovok-geroya p { font-size: 14px; }
+            .hero { padding: 28px var(--side-padding); gap: 24px; }
+            .foto-geroya { width: min(80vw, 280px); align-self: center; }
+            .zagolovok-geroya h1 { font-size: clamp(30px, 8vw, 38px); }
+            .zagolovok-geroya p { font-size: 16px; }
 
-            .karta-kontakta { padding: 12px 14px; }
-            .ikonka-kontakta { width: 34px; height: 34px; }
-            .knopka-rezume { padding: 14px 18px; font-size: 14px; }
+            .karta-kontakta { padding: 16px 18px; }
+            .ikonka-kontakta { width: 44px; height: 44px; }
+            .knopka-rezume { padding: 18px 22px; font-size: 17px; }
 
-            .znachenie-obrazovaniya { font-size: 15px; }
-            .karta-proekta { padding: 20px; gap: 20px; }
-            .karta-praktiki { padding: 20px; }
-            .slayd-dop { padding: 20px; }
-            .karta-foto-dokumenta { width: min(100%, 260px); }
+            .znachenie-obrazovaniya { font-size: 18px; }
+            .karta-proekta { padding: 26px; gap: 28px; }
+            .karta-praktiki { padding: 26px; }
+            .slayd-dop { padding: 26px; }
+            .karta-foto-dokumenta { width: min(100%, 360px); }
 
-            .contact-form { padding: 18px; }
+            .contact-form { padding: 26px; }
             .ryad-formy { grid-template-columns: 1fr; }
             .knopka-otpravki { width: 100%; }
         }
 
         @media (max-width: 380px) {
-            nav { gap: 10px; }
-            nav a { font-size: 11.5px; }
-            .setka-kontaktov { gap: 10px; }
+            nav { gap: 12px; }
+            nav a { font-size: 12.5px; }
+            .setka-kontaktov { gap: 12px; }
         }
 
         /* сообщение формы */
         .soobshchenie-formy {
             display: none;
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 14px;
+            padding: 16px 20px;
+            border-radius: 16px;
+            font-size: 19px;
             line-height: 1.5;
             font-weight: 600;
             text-align: center;
@@ -1060,7 +1063,7 @@
             <div class="setka-kontaktov">
                 <a href="https://max.ru/your_nickname" target="_blank" class="karta-kontakta">
                     <div class="ikonka-kontakta">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     </div>
                     <div class="tekst-kontakta">
                         <span class="podpis-kontakta">MAX</span>
@@ -1070,7 +1073,7 @@
 
                 <a href="https://vk.ru/id854631134" target="_blank" class="karta-kontakta">
                     <div class="ikonka-kontakta">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974H.302c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.861 2.389z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974H.302c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.575 2.389 7.861 2.389z"/></svg>
                     </div>
                     <div class="tekst-kontakta">
                         <span class="podpis-kontakta">VK</span>
@@ -1080,7 +1083,7 @@
 
                 <a href="tel:+79991234567" class="karta-kontakta">
                     <div class="ikonka-kontakta">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     </div>
                     <div class="tekst-kontakta">
                         <span class="podpis-kontakta">Телефон</span>
@@ -1088,9 +1091,9 @@
                     </div>
                 </a>
 
-                <a href="mailto:max@example.com" class="karta-kontakta">
+                <a href="mailto:maksim0211a@gmail.com" class="karta-kontakta">
                     <div class="ikonka-kontakta">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     </div>
                     <div class="tekst-kontakta">
                         <span class="podpis-kontakta">Почта</span>
@@ -1099,8 +1102,8 @@
                 </a>
             </div>
 
-            <a href="https://drive.google.com/drive/folders/1y_2cgkNPXnD1idKHR9tGw5mqJbCzaERg?usp=sharing" target="_blank"  class="knopka-rezume">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <a href="https://drive.google.com/drive/folders/1y_2cgkNPXnD1idKHR9tGw5mqJbCzaERg?usp=sharing" target="_blank" class="knopka-rezume">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Скачать резюме
             </a>
         </div>
@@ -1278,7 +1281,7 @@
 
             <a href="https://drive.google.com/drive/folders/1aQjPtVDFBTJrH29k3x-hxvJAyrpR1POH?usp=sharing" target="_blank" class="karta-soft reveal-up reveal-delay-1">
                 <div class="ramka-logotipa"><img src="soft-2.png" alt="СМЕНА-ПРОФЕССиУМ"></div>
-                <div class="nazvanie-soft">Республиканский конкурс видеороликов «Профессия объединяет: мы — Россия» </div>
+                <div class="nazvanie-soft">Республиканский конкурс видеороликов «Профессия объединяет: мы — Россия»</div>
                 <div class="rezultat-soft">3 место · 2026</div>
                 <div class="ssylka-soft">Посмотреть <span>→</span></div>
             </a>
@@ -1344,7 +1347,7 @@
 
             <button type="submit" class="knopka-otpravki" id="knopkaOtpravki">
                 Отправить
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
         </form>
     </div>
@@ -1375,7 +1378,7 @@
         const slaydy = Array.from(lenta.children);
 
         function shirinaSlayda() {
-            return slaydy[0].getBoundingClientRect().width + 16;
+            return slaydy[0].getBoundingClientRect().width + 22;
         }
 
         function tekushiyIndex() {
@@ -1431,7 +1434,7 @@
             .filter(Boolean);
 
         function priSkrolle() {
-            const poziciya = window.scrollY + 140;
+            const poziciya = window.scrollY + 190;
             let tekushaya = sekcii[0];
             sekcii.forEach(s => {
                 if (s.el.offsetTop <= poziciya) tekushaya = s;
